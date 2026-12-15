@@ -1,4 +1,5 @@
 export class Station {
+    id: string;
     capacity: number;
     availablePlaces: number;
 
@@ -6,6 +7,7 @@ export class Station {
         if (options.capacity <= 0) {
             throw new Error('Capacity cannot be negative or zero');
         }
+        this.id = crypto.randomUUID();
         this.capacity = options.capacity;
         this.availablePlaces = options.capacity;
     }
