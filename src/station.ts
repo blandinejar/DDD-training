@@ -14,10 +14,15 @@ export class Station {
         return this.availablePlaces > 0;
     }
 
+    deposerVelo() {
+        this.availablePlaces--;
+    }
+
     reserverPlace() {
-        if (this.availablePlaces > 0) {
-            this.availablePlaces--;
+        if (!this.isAvailable()) {
+            throw new Error('No available places');
         }
+        this.availablePlaces--;
     }
     
     annulerReservationPlace() {}

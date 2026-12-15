@@ -52,6 +52,26 @@ describe("Station", () => {
             expect(station.isAvailable()).toBe(true);
         })
 
+        // - GIVEN capacité de la station = 1
+        //   AND je dépose un vélo à la station
+        // - WHEN je tente de réserver une place
+        // - THEN la réservation échoue
+        it("should throw an error when trying to reserve a place with no available spots", () => {
+            const station = new Station({ capacity: 1 });
+            station.deposerVelo();
+            expect(() => station.reserverPlace()).toThrow();
+        })
+
+        // - GIVEN j'ai une réservation de place à la station A
+        // - WHEN je tente de déposer un vélo à la station B
+        // - THEN la restitution échoue
+        it.skip("should throw an error when trying to deposit a bike at a different station than the one where the reservation was made", () => {
+            const stationA = new Station({ capacity: 1 });
+            const stationB = new Station({ capacity: 1 });
+            stationA.reserverPlace();
+            expect(() => stationB.deposerVelo()).toThrow();
+        })
+
     })
 
     // describe("annulerReservationPlace", () => {
