@@ -1,22 +1,30 @@
+import type { EventBus } from "../../domain/events/event-bus.ts";
 import type { PlaceReserved } from "../../domain/events/place-reserved.ts";
 import type { StationRepository } from "../../domain/repositories/station.repository.ts";
+import type { UserId } from "../../domain/value-objects/user-id.ts";
 
 export class ReserverPlaceUseCase {
+  private readonly stationRepository: StationRepository;
+  private readonly eventBus: EventBus;
 
-    private readonly stationRepository: StationRepository;
+  constructor(stationRepository: StationRepository, eventBus: EventBus) {
+    this.stationRepository = stationRepository;
+    this.eventBus = eventBus;
+  }
 
-    constructor(stationRepository: StationRepository) {
-        this.stationRepository = stationRepository;
+  execute(stationId: string, userId: UserId): void {
+    const station = this.stationRepository.findById(stationId);
+    if (!station) {
+      throw new Error(`Station with id ${stationId} not found`);
     }
 
-    execute(placeReserved: PlaceReserved) {
-        const station = this.stationRepository.findById(placeReserved.stationId);
-        if (!station) {
-            throw new Error(`Station with id ${placeReserved.stationId} not found`);
-        }
+    station.reserverPlace();
 
-        station.reserverPlace();
+    this.stationRepository.save(station);
 
-        this.stationRepository.save(station);
-    }
+    this.eventBus.publish<PlaceReserved>({
+      stationId: station.id,
+      userId: userId,
+    });
+  }
 }

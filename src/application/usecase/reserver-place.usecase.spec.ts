@@ -2,48 +2,81 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Station } from "../../domain/aggregates/station.ts";
 import type { StationRepository } from "../../domain/repositories/station.repository.ts";
 import { ReserverPlaceUseCase } from "./reserver-place.usecase.ts";
+import type { EventBus } from "../../domain/events/event-bus.ts";
+import { UserId } from "../../domain/value-objects/user-id.ts";
 
 describe("ReserverPlaceUseCase", () => {
-    let reserverPlaceUseCase: ReserverPlaceUseCase;
-    let stationRepository: StationRepository;
+  let reserverPlaceUseCase: ReserverPlaceUseCase;
+  let stationRepository: StationRepository;
+  let eventBus: EventBus;
 
-    beforeEach(() => {
-        const mockStationRepository: StationRepository = {
-            findById: vi.fn(),
-            save: vi.fn(),
-        };
+  beforeEach(() => {
+    const mockStationRepository: StationRepository = {
+      findById: vi.fn(),
+      save: vi.fn(),
+    };
 
-        stationRepository = mockStationRepository;
+    stationRepository = mockStationRepository;
 
-        reserverPlaceUseCase = new ReserverPlaceUseCase(stationRepository);
-    })
+    const mockEventBus: EventBus = {
+      publish: vi.fn(),
+      subscribe: vi.fn(),
+    };
+    eventBus = mockEventBus;
 
-    it("should reserve a place in the station", () => {
-        const stationId = "station-id";
-        const station = new Station({ capacity: 10 });
-        vi.mocked(stationRepository.findById).mockReturnValue(station);
-        
-        reserverPlaceUseCase.execute({stationId});
+    reserverPlaceUseCase = new ReserverPlaceUseCase(
+      stationRepository,
+      eventBus,
+    );
+  });
 
-        expect(stationRepository.findById).toHaveBeenCalledWith(stationId);
-        expect(stationRepository.save).toHaveBeenCalledWith(expect.objectContaining({
-            ...station,
-        }));
-    })
+  it("should reserve a place in the station", () => {
+    const stationId = "station-id";
+    const userId = new UserId("user-id");
+    const station = new Station({ capacity: 10 });
+    vi.mocked(stationRepository.findById).mockReturnValue(station);
 
+    reserverPlaceUseCase.execute(stationId, userId);
 
-    it("should reserve a place in the station", () => {
-        const stationId = "station-id";
-        vi.mocked(stationRepository.findById).mockThrow(new Error(`Station with id ${stationId} not found`));
-        
-        try {
-            reserverPlaceUseCase.execute({stationId});
-        } catch (error) {
-            expect(error).toBeInstanceOf(Error);
-            if (error instanceof Error) {
-                expect(error.message).toBe(`Station with id ${stationId} not found`);
-            }
-        }
+    expect(stationRepository.findById).toHaveBeenCalledWith(stationId);
+    expect(stationRepository.save).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ...station,
+      }),
+    );
+    expect(eventBus.publish).toHaveBeenCalledWith(
+      expect.objectContaining({
+        stationId: station.id,
+        userId: userId,
+      }),
+    );
+  });
 
-    })
-})
+  it("should reserve a place in the station", () => {
+    const stationId = "station-id";
+    const userId = new UserId("user-id");
+
+    vi.mocked(stationRepository.findById).mockThrow(
+      new Error(`Station with id ${stationId} not found`),
+    );
+
+    try {
+      reserverPlaceUseCase.execute(stationId, userId);
+    } catch (error) {
+      expect(error).toBeInstanceOf(Error);
+      if (error instanceof Error) {
+        expect(error.message).toBe(`Station with id ${stationId} not found`);
+      }
+    }
+  });
+
+  it.todo(
+    "should throw an error when trying to reserve a place in a station with no available spots",
+    () => {},
+  );
+
+  it.todo(
+    "should throw an error when user already has a reserved place",
+    () => {},
+  );
+});
