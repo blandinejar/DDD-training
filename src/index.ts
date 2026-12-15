@@ -1,60 +1,22 @@
-export interface User {
-    id: string;
-    //bookings: Booking[];
+import { serve } from "@hono/node-server";
+import { createApp } from "./infrastructure/http/app.ts";
+import { InMemoryEventBus } from "./infrastructure/events/in-memory-event-bus.ts";
+import { InMemoryStationRepository } from "./infrastructure/persistence/in-memory-station.repository.ts";
+import { ReserverPlaceUseCase } from "./application/usecase/reserver-place.usecase.ts";
+import { Station } from "./domain/aggregates/station.ts";
 
-}
+const stationRepository = new InMemoryStationRepository();
+const eventBus = new InMemoryEventBus();
 
+const station = new Station({ capacity: 10 });
+stationRepository.save(station);
+console.log(`Demo station: ${station.id}`);
 
-export interface DockingStation {
-    id: string;
-    // capacity: number;
-    location: { lat: number; lng: number };
-    stands: Stand[];
-}
+const app = createApp({
+  reserverPlace: new ReserverPlaceUseCase(stationRepository, eventBus),
+});
 
-// station entière peut être en panne
-
-export interface Stand {
-    id: string;
-    state: 'maintenance' | 'broken';
-    bike: Bike | null;
-}
-
-export interface Bike {
-
-
-
-}
-
-
-
-
-// réservation unique, pas annulable 2 fois
-
-// BookingSystem générique ? ou ArrivalStandBookingSystem ?
-// réservation vélo ≠/= réservation borne ?
-export class BookingSystem {
-
-    bookArrivalStand(userId: string, stationId: string): string {
-        
-        const isStationFull = (stationId: string): boolean => {
-            // check if station is full
-            return false;
-        }
-        if (isStationFull(stationId)) {
-            throw new Error('Station is full');
-        }
-        //const bookingDuration = 30;
-
-
-        // booking duration
-        // invalidation if user already has a booking and/or if duration is exceeded
-
-        return 'toto'; // (bookingId)
-    }; // todo changer type de retour
-
-    cancelArrivalStandBooking(bookingId: string): void {
-
-    };
-
-}
+const port = Number(process.env.PORT ?? 3000);
+serve({ fetch: app.fetch, port }, (info) => {
+  console.log(`Server listening on http://localhost:${info.port}`);
+});
