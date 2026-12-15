@@ -1,7 +1,7 @@
-import type { EventBus } from "../../domain/events/event-bus.ts";
-import type { PlaceReserved } from "../../domain/events/place-reserved.ts";
-import type { StationRepository } from "../../domain/repositories/station.repository.ts";
-import type { UserId } from "../../domain/value-objects/user-id.ts";
+import type { EventBus } from "#domain/common/events/event-bus.ts";
+import type { PlaceReserved } from "#domain/station/events/place-reserved.ts";
+import type { StationRepository } from "#domain/station/repositories/station.repository.ts";
+import type { UserId } from "#domain/common/value-objects/user-id.ts";
 
 export class ReserverPlaceUseCase {
   private readonly stationRepository: StationRepository;

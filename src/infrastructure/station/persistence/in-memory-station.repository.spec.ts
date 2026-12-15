@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Station } from "../../domain/aggregates/station.ts";
+import { Station } from "#domain/station/aggregates/station.ts";
 import { InMemoryStationRepository } from "./in-memory-station.repository.ts";
 
 describe("InMemoryStationRepository", () => {

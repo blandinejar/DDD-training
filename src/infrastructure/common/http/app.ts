@@ -1,7 +1,7 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { swaggerUI } from "@hono/swagger-ui";
-import { stationController } from "./controllers/station.controller.ts";
-import type { ReserverPlaceUseCase } from "../../application/usecase/reserver-place.usecase.ts";
+import type { ReserverPlaceUseCase } from "#application/station/usecase/reserver-place.usecase.ts";
+import { stationController } from "#infrastructure/station/http/controllers/station.controller.ts";
 
 export function createApp(deps: { reserverPlace: ReserverPlaceUseCase }) {
   const app = new OpenAPIHono();

@@ -1,5 +1,5 @@
-import type { Station } from "../../domain/aggregates/station.ts";
-import type { StationRepository } from "../../domain/repositories/station.repository.ts";
+import type { Station } from "#domain/station/aggregates/station.ts";
+import type { StationRepository } from "#domain/station/repositories/station.repository.ts";
 
 export class InMemoryStationRepository implements StationRepository {
   private readonly stations = new Map<string, Station>();

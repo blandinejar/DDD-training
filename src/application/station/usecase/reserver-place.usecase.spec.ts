@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { Station } from "../../domain/aggregates/station.ts";
-import type { StationRepository } from "../../domain/repositories/station.repository.ts";
+import { Station } from "#domain/station/aggregates/station.ts";
+import type { StationRepository } from "#domain/station/repositories/station.repository.ts";
 import { ReserverPlaceUseCase } from "./reserver-place.usecase.ts";
-import type { EventBus } from "../../domain/events/event-bus.ts";
-import { UserId } from "../../domain/value-objects/user-id.ts";
+import type { EventBus } from "#domain/common/events/event-bus.ts";
+import { UserId } from "#domain/common/value-objects/user-id.ts";
 
 describe("ReserverPlaceUseCase", () => {
   let reserverPlaceUseCase: ReserverPlaceUseCase;

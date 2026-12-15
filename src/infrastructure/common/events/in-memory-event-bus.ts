@@ -1,4 +1,4 @@
-import type { EventBus, EventHandler } from "../../domain/events/event-bus.ts";
+import type { EventBus, EventHandler } from "#domain/common/events/event-bus.ts";
 
 type EventType = new (...args: any[]) => object;
 

@@ -1,13 +1,16 @@
 import { expect, test } from "vitest";
 import { createApp } from "./app.ts";
-import { ReserverPlaceUseCase } from "../../application/usecase/reserver-place.usecase.ts";
-import { InMemoryStationRepository } from "../persistence/in-memory-station.repository.ts";
-import { InMemoryEventBus } from "../events/in-memory-event-bus.ts";
-import { Station } from "../../domain/aggregates/station.ts";
+import { ReserverPlaceUseCase } from "#application/station/usecase/reserver-place.usecase.ts";
+import { InMemoryStationRepository } from "#infrastructure/station/persistence/in-memory-station.repository.ts";
+import { InMemoryEventBus } from "#infrastructure/common/events/in-memory-event-bus.ts";
+import { Station } from "#domain/station/aggregates/station.ts";
 
 const stationRepository = new InMemoryStationRepository();
 const app = createApp({
-  reserverPlace: new ReserverPlaceUseCase(stationRepository, new InMemoryEventBus()),
+  reserverPlace: new ReserverPlaceUseCase(
+    stationRepository,
+    new InMemoryEventBus(),
+  ),
 });
 
 test("GET /health returns ok", async () => {

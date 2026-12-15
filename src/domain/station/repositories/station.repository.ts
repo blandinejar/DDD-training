@@ -1,4 +1,4 @@
-import type { Station } from "../aggregates/station.ts";
+import type { Station } from "#domain/station/aggregates/station.ts";
 
 export interface StationRepository {
   findById(stationId: string): Station | null;

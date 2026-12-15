@@ -1,6 +1,6 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
-import type { ReserverPlaceUseCase } from "../../../application/usecase/reserver-place.usecase.ts";
-import { UserId } from "../../../domain/value-objects/user-id.ts";
+import type { ReserverPlaceUseCase } from "#application/station/usecase/reserver-place.usecase.ts";
+import { UserId } from "#domain/common/value-objects/user-id.ts";
 
 const reserverPlaceRoute = createRoute({
   method: "post",

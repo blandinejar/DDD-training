@@ -1,9 +1,9 @@
 import { serve } from "@hono/node-server";
-import { createApp } from "./infrastructure/http/app.ts";
-import { InMemoryStationRepository } from "./infrastructure/persistence/in-memory-station.repository.ts";
-import { InMemoryEventBus } from "./infrastructure/events/in-memory-event-bus.ts";
-import { Station } from "./domain/aggregates/station.ts";
-import { ReserverPlaceUseCase } from "./application/usecase/reserver-place.usecase.ts";
+import { createApp } from "#infrastructure/common/http/app.ts";
+import { InMemoryStationRepository } from "#infrastructure/station/persistence/in-memory-station.repository.ts";
+import { InMemoryEventBus } from "#infrastructure/common/events/in-memory-event-bus.ts";
+import { Station } from "#domain/station/aggregates/station.ts";
+import { ReserverPlaceUseCase } from "#application/station/usecase/reserver-place.usecase.ts";
 
 // adapters
 const stationRepository = new InMemoryStationRepository();
