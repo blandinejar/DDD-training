@@ -35,6 +35,7 @@ describe("ReserverPlaceUseCase", () => {
     const userId = new UserId("user-id");
     const station = new Station({ capacity: 10 });
     vi.mocked(stationRepository.findById).mockReturnValue(station);
+    // renvoyer un clone
 
     reserverPlaceUseCase.execute(stationId, userId);
 
