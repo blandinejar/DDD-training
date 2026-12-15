@@ -17,42 +17,40 @@ describe("Station", () => {
         // - THEN la réservation échoue
         
 
-        // - GIVEN capacité de la station = 1
+        // - GIVEN capacité de la station > 0
         // - WHEN on tente de réserver une place
-        // - THEN la réservation réussit 
-        //   AND la station n'est plus disponible pour une réservation
+        // - THEN la station est disponible pour une réservation
         it("should allow reservation when capacity is positive", () => {
             const station = new Station({ capacity: 1 });
             expect(station.isAvailable()).toBe(true);
         })
 
+        // - GIVEN capacité de la station = 0
+        // - WHEN on tente de créer une station
+        // - THEN une erreur est levée
         it("should throw an error when capacity is zero", () => {
             expect(() => new Station({ capacity: 0 })).toThrow();
         })
 
+        // - GIVEN capacité de la station = 1
+        // - WHEN on tente de réserver une place
+        // - THEN la réservation réussit 
+        //   AND la station n'est plus disponible pour une réservation
         it("should make the station unavailable after a successful reservation", () => {
             const station = new Station({ capacity: 1 });
             station.reserverPlace();
             expect(station.isAvailable()).toBe(false);
         })
 
-
+        // - GIVEN capacité de la station > 1
+        // - WHEN on tente de réserver une place
+        // - THEN la réservation réussit 
+        //   AND la station est encore disponible pour une réservation
         it("should keep the station available after a successful reservation if there are still places available", () => {
             const station = new Station({ capacity: 2 });
             station.reserverPlace();
             expect(station.isAvailable()).toBe(true);
         })
-        
-        // - GIVEN capacité de la station = 1
-        // - WHEN on tente de réserver une place
-        // - THEN la station est disponible
-
-
-        // - GIVEN capacité de la station > 1
-        // - WHEN on tente de réserver une place
-        // - THEN la réservation réussit 
-        //   AND la station est encore disponible pour une réservation
-        
 
     })
 
